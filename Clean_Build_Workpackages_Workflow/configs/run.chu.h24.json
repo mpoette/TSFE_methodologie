@@ -1,0 +1,114 @@
+{
+  "seed": 42,
+  "modes": [
+    "h24_stat_temp",
+    "h24_stat",
+    "h24_tous"
+  ],
+  "run_comparison": true,
+  "run_training": true,
+  "run_lasso": true,
+  "run_interpretability": true,
+  "run_test": true,
+  "figure_output_format": "pdf",
+  "population": "Tout",
+  "save_figure": true,
+  "transparent": false,
+  "dataset_path": "A_REMPLACER_PAR_--dataset-path",
+  "target_columns": {
+    "Survie à 28 jours": "isDeceased_lt_28d"
+  },
+  "keep_duplicates": false,
+  "profiles": {
+    "h24_stat_temp": {
+      "windowing_mode": "24h début réanimation sans remplissage",
+      "target_labels": [
+        "Survie à 28 jours"
+      ],
+      "model_names": [
+        "XGBoost TSFEL",
+        "Logistic Regression Lasso TSFEL",
+        "RandomForest TSFEL",
+        "VanillaTransformerModified",
+        "InceptionTimeModified",
+        "LstmTimeModified",
+        "SVC TSFEL"
+      ],
+      "stratify_modes": [
+        "target_col"
+      ],
+      "optuna_run_options": [
+        true
+      ],
+      "feature_modes": [
+        "Mode Commonly Used Without pmsi"
+      ],
+      "balancing_methods": [
+        "Aucune Méthode"
+      ],
+      "mode_duplicates": "prio_first",
+      "tsfel_domains": [
+        "statistical",
+        "temporal"
+      ]
+    },
+    "h24_stat": {
+      "windowing_mode": "24h début réanimation sans remplissage",
+      "target_labels": [
+        "Survie à 28 jours"
+      ],
+      "model_names": [
+        "XGBoost TSFEL",
+        "Logistic Regression Lasso TSFEL",
+        "RandomForest TSFEL",
+        "SVC TSFEL"
+      ],
+      "stratify_modes": [
+        "target_col"
+      ],
+      "optuna_run_options": [
+        true
+      ],
+      "feature_modes": [
+        "Mode Commonly Used Without pmsi"
+      ],
+      "balancing_methods": [
+        "Aucune Méthode"
+      ],
+      "mode_duplicates": "prio_first",
+      "tsfel_domains": [
+        "statistical"
+      ]
+    },
+    "h24_tous": {
+      "windowing_mode": "24h début réanimation sans remplissage",
+      "target_labels": [
+        "Survie à 28 jours"
+      ],
+      "model_names": [
+        "XGBoost TSFEL",
+        "Logistic Regression Lasso TSFEL",
+        "RandomForest TSFEL",
+        "SVC TSFEL"
+      ],
+      "stratify_modes": [
+        "target_col"
+      ],
+      "optuna_run_options": [
+        true
+      ],
+      "feature_modes": [
+        "Mode Commonly Used Without pmsi"
+      ],
+      "balancing_methods": [
+        "Aucune Méthode"
+      ],
+      "mode_duplicates": "prio_first",
+      "tsfel_domains": [
+        "statistical",
+        "temporal",
+        "spectral"
+      ]
+    }
+  }
+}

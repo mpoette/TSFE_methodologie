@@ -303,3 +303,38 @@ jamais écrasés). Pour continuer l'analyse sans retrain, voir les modes
 - [ ] Post-run : copier les 2 runs dans `results/chu/`.
 - [ ] Le run `run_20261012_161026_run_smoke_chu100` (validation Phase 3) peut être
       supprimé ; le dataset `/tmp/opencode/chu100` aussi (volatile).
+
+---
+
+## 5. Imputation limitée aux 24 premières heures (`run.chu.h24.json`)
+
+`corriger_h24.py` reconstruit `merged_static_ano_and_dynamic.parquet` en coupant
+chaque séjour à H24 **avant** l'imputation, avec les mêmes règles. Lignes, ordre
+et autres colonnes sont conservés, donc le tirage apprentissage / holdout aussi.
+Le dossier d'origine n'est pas modifié. Depuis `Clean_Build_Workpackages_Workflow` :
+
+```bash
+# 1. Vérification sur données fictives
+uv run --script corriger_h24.py --essai
+
+# 2. Table corrigée (aucun entraînement) + rapport_h24.csv
+uv run --script corriger_h24.py \
+  --avant CHEMIN/dynamic_no_imputation.parquet \
+  --donnees DOSSIER_2017PLUS \
+  --sortie DOSSIER_H24
+
+# 3. Modèles, dans tmux, une fois le rapport vérifié
+tmux new -s tsfe_h24
+uv run --extra dev python ICU_Models_Comparison.py \
+  --config configs/run.chu.h24.json \
+  --dataset-path DOSSIER_H24 > tsfe_h24.out 2>&1
+
+# 4. Bootstrap apparié (la barre finale du filtre évite de mélanger les domaines)
+uv run --extra dev python paired_bootstrap_holdout.py \
+  --outputs-root run_<stamp>_run_chu_h24/outputs \
+  --filter tsfel_statistical_temporal/
+```
+
+15 expériences : 7 modèles en statistical + temporal, puis les 4 modèles TSFEL en
+statistical seul et avec les trois domaines. Si l'étape 2 signale que l'ancienne
+table n'est pas reproduite, ne pas lancer l'étape 3.
